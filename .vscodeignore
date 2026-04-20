@@ -1,0 +1,16 @@
+.vscode/**
+.vscode-test/**
+.gitignore
+**/*.map
+**/*.ts
+src/**
+node_modules/**
+build.mjs
+tsconfig.json
+package-lock.json
+# Exclude old tsc output directories (esbuild bundles into single file)
+out/providers/**
+out/exporter/**
+out/utils/**
+# Diagnose scripts
+diagnose-codex.js

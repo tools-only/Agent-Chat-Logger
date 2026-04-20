@@ -1,0 +1,121 @@
+{
+  "name": "chat-logger",
+  "displayName": "Chat Logger — AI对话记录导出",
+  "description": "将 Cursor Agent、Claude Code、OpenAI Codex 的交互记录导出为 Markdown 文件，支持智能摘要、自动同步、Token预算控制",
+  "version": "0.1.0",
+  "publisher": "chat-logger",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Data Science"
+  ],
+  "keywords": [
+    "cursor",
+    "claude code",
+    "codex",
+    "chat history",
+    "export",
+    "markdown"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "chatLogger.exportCursorAgent",
+        "title": "Chat Logger: 导出 Cursor Agent 对话"
+      },
+      {
+        "command": "chatLogger.exportClaudeCodeSession",
+        "title": "Chat Logger: 导出 Claude Code 会话"
+      },
+      {
+        "command": "chatLogger.exportCodexSession",
+        "title": "Chat Logger: 导出 Codex 会话"
+      },
+      {
+        "command": "chatLogger.exportLatestChat",
+        "title": "Chat Logger: 快速导出最近一次对话"
+      },
+      {
+        "command": "chatLogger.watchAndAutoExport",
+        "title": "Chat Logger: 开启/关闭自动监听"
+      },
+      {
+        "command": "chatLogger.syncToOpenclaw",
+        "title": "Chat Logger: 同步最新上下文到文件"
+      },
+      {
+        "command": "chatLogger.runSetup",
+        "title": "Chat Logger: 重新运行初始设置"
+      }
+    ],
+    "configuration": {
+      "title": "Chat Logger",
+      "properties": {
+        "chatLogger.exportDir": {
+          "type": "string",
+          "default": "",
+          "description": "导出 Markdown 文件的目录（留空则使用工作区根目录下的 chat-logs/）"
+        },
+        "chatLogger.syncFilePath": {
+          "type": "string",
+          "default": "",
+          "description": "自动同步目标文件路径（例如 /root/.openclaw/context/latest.md）。设置后，Codex 会话变化会自动同步到此文件"
+        },
+        "chatLogger.defaultExportMode": {
+          "type": "string",
+          "enum": ["full", "summary"],
+          "default": "summary",
+          "description": "默认导出模式：full=完整对话，summary=智能摘要（目标+进展+当前状态）"
+        },
+        "chatLogger.tokenBudget": {
+          "type": "number",
+          "default": 4000,
+          "description": "Token 预算上限（自动同步时使用）。0=不限制。摘要模式下建议 4000，完整模式建议 8000-16000"
+        },
+        "chatLogger.includeCodeBlocks": {
+          "type": "boolean",
+          "default": true,
+          "description": "是否在完整导出中包含代码块"
+        },
+        "chatLogger.includeThinking": {
+          "type": "boolean",
+          "default": false,
+          "description": "是否在完整导出中包含 AI 思考过程"
+        },
+        "chatLogger.fileNamePattern": {
+          "type": "string",
+          "default": "{source}-{date}-{title}",
+          "description": "文件名模式：{source}=来源, {date}=日期, {title}=标题, {id}=会话ID"
+        },
+        "chatLogger.setupDone": {
+          "type": "boolean",
+          "default": false,
+          "description": "是否已完成初始设置向导（设为 false 可重新触发）"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node build.mjs",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/sql.js": "^1.4.11",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "sql.js": "^1.10.3"
+  }
+}
