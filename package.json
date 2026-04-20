@@ -1,8 +1,8 @@
 {
   "name": "chat-logger",
   "displayName": "Chat Logger — AI对话记录导出",
-  "description": "将 Cursor Agent、Claude Code、OpenAI Codex 的交互记录导出为 Markdown 文件，支持智能摘要、自动同步、Token预算控制",
-  "version": "0.1.0",
+  "description": "将 Cursor Agent、Claude Code、OpenAI Codex 的交互记录导出为 Markdown 文件，支持自动同步",
+  "version": "0.2.0",
   "publisher": "chat-logger",
   "engines": {
     "vscode": "^1.85.0"
@@ -46,7 +46,7 @@
         "title": "Chat Logger: 开启/关闭自动监听"
       },
       {
-        "command": "chatLogger.syncToOpenclaw",
+        "command": "chatLogger.syncToFile",
         "title": "Chat Logger: 同步最新上下文到文件"
       },
       {
@@ -65,28 +65,17 @@
         "chatLogger.syncFilePath": {
           "type": "string",
           "default": "",
-          "description": "自动同步目标文件路径（例如 /root/.openclaw/context/latest.md）。设置后，Codex 会话变化会自动同步到此文件"
-        },
-        "chatLogger.defaultExportMode": {
-          "type": "string",
-          "enum": ["full", "summary"],
-          "default": "summary",
-          "description": "默认导出模式：full=完整对话，summary=智能摘要（目标+进展+当前状态）"
-        },
-        "chatLogger.tokenBudget": {
-          "type": "number",
-          "default": 4000,
-          "description": "Token 预算上限（自动同步时使用）。0=不限制。摘要模式下建议 4000，完整模式建议 8000-16000"
+          "description": "自动同步目标文件路径（例如 D:\\.context\\latest.md）。设置后 Codex 会话变化会自动同步到此文件"
         },
         "chatLogger.includeCodeBlocks": {
           "type": "boolean",
           "default": true,
-          "description": "是否在完整导出中包含代码块"
+          "description": "是否在导出中包含代码块"
         },
         "chatLogger.includeThinking": {
           "type": "boolean",
           "default": false,
-          "description": "是否在完整导出中包含 AI 思考过程"
+          "description": "是否在导出中包含 AI 思考过程"
         },
         "chatLogger.fileNamePattern": {
           "type": "string",
